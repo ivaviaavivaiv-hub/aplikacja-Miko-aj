@@ -8,7 +8,7 @@ emoji_tree = "\\U0001f384"
 
 # Ustawienia strony Streamlit
 st.set_page_config(page_title="Swiateczna Aplikacja", page_icon=emoji_santa)
-st.title(f"{emoji_santa} Interaktywny Swiety Mikolaj!")
+st.title("Interaktywny Swiety Mikolaj!")
 
 # 1. PANELE KONTROLNE (WIDGETY)
 st.sidebar.header("Ustawienia swiateczne")
@@ -16,10 +16,10 @@ imie = st.sidebar.text_input("Podaj swoje imie:", "Przyjacielu")
 liczba_platkow = st.sidebar.slider("Liczba platkow sniegu:", min_value=10, max_value=300, value=100)
 kolor_tla = st.sidebar.color_picker("Wybierz kolor tla:", "#0d1b2a")
 
-# NOWE WIDGETY: Zmiana koloru skóry oraz parametrów prezentu (worka)
+# OPCJE PREZENTU
+typ_prezentu = st.sidebar.selectbox("Wybierz prezent dla Mikołaja:", ["Tablet", "Telefon", "Ksiazka"])
+kolor_prezentu = st.sidebar.color_picker("Wybierz kolor prezentu:", "#023e8a")
 kolor_skory = st.sidebar.color_picker("Wybierz kolor skory Mikolaja:", "#ffdbac")
-kolor_worka = st.sidebar.color_picker("Wybierz kolor worka z prezentami:", "#8b5a2b")
-rozmiar_worka = st.sidebar.slider("Rozmiar worka z prezentami:", min_value=0.05, max_value=0.25, value=0.15, step=0.01)
 
 # 2. FUNKCJA RYSOWANIA PŁATKA ŚNIEGU
 def narysuj_platek(ax, x, y, rozmiar=0.02):
@@ -43,10 +43,38 @@ for _ in range(liczba_platkow):
     if y_pos > 0.15:
         narysuj_platek(ax, x_pos, y_pos, rozmiar=0.01 + np.random.rand() * 0.015)
 
-# Worek z prezentami (z dynamicznym rozmiarem i kolorem)
-worek = patches.Circle((0.72, 0.22), rozmiar_worka, color=kolor_worka, zorder=2)
-ax.add_patch(worek)
-ax.plot([0.72 - rozmiar_worka, 0.72], [0.22 + rozmiar_worka * 0.67, 0.22 + rozmiar_worka * 0.67], color='#ffd700', linewidth=4, zorder=3)
+# RYSOWANIE WYBRANEGO PREZENTU W MIEJSCU WORKA / W RĘCE
+if typ_prezentu == "Tablet":
+    # Obudowa tabletu
+    prezent = patches.Rectangle((0.65, 0.15), 0.16, 0.22, angle=15, color=kolor_prezentu, zorder=2)
+    ax.add_patch(prezent)
+    # Ekran tabletu
+    ekran = patches.Rectangle((0.665, 0.165), 0.13, 0.19, angle=15, color='#caf0f8', zorder=3)
+    ax.add_patch(ekran)
+    # Przycisk home
+    przycisk = patches.Circle((0.73, 0.175), 0.01, color='black', zorder=4)
+    ax.add_patch(przycisk)
+elif typ_prezentu == "Telefon":
+    # Obudowa telefonu (mniejsza i bardziej podłużna)
+    prezent = patches.Rectangle((0.68, 0.18), 0.10, 0.18, angle=10, color=kolor_prezentu, zorder=2)
+    ax.add_patch(prezent)
+    # Ekran telefonu
+    ekran = patches.Rectangle((0.69, 0.19), 0.08, 0.15, angle=10, color='#e0f2fe', zorder=3)
+    ax.add_patch(ekran)
+    # Głośnik u góry
+    glosnik = patches.Rectangle((0.72, 0.33), 0.02, 0.005, angle=10, color='black', zorder=4)
+    ax.add_patch(glosnik)
+else:  # Ksiazka
+    # Grzbiet książki
+    prezent = patches.Rectangle((0.65, 0.15), 0.15, 0.22, angle=5, color=kolor_prezentu, zorder=2)
+    ax.add_patch(prezent)
+    # Strony z boku
+    strony = patches.Rectangle((0.67, 0.16), 0.12, 0.20, angle=5, color='#fffdf0', zorder=3)
+    ax.add_patch(strony)
+    # Paski udające tekst
+    ax.plot([0.69, 0.77], [0.30, 0.31], color='#4a4a4a', linewidth=2, zorder=4)
+    ax.plot([0.69, 0.75], [0.26, 0.27], color='#4a4a4a', linewidth=2, zorder=4)
+    ax.plot([0.69, 0.76], [0.22, 0.23], color='#4a4a4a', linewidth=2, zorder=4)
 
 # Pozycjonowanie Mikołaja
 mikolaj_x = 0.5
@@ -135,3 +163,25 @@ ax.axis('off')
 # Wyświetlanie rysunku w Streamlit
 st.pyplot(fig)
 
+# 4. SPERSONALIZOWANE ŻYCZENIA
+html_template = \'\'\'
+<div style="text-align: center; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+    <h2>Wesolych Swiat, {imie}! {emoji_tree}</h2>
+    <p style="font-size: 1.2em;">Niech ten swiateczny czas przyniesie Ci mnostwo radosci, ciepla i wymarzonych prezentow od Swietego Mikolaja!</p>
+</div>
+\'\'\'
+st.markdown(html_template.format(imie=imie, emoji_tree=emoji_tree), unsafe_allow_html=True)
+"""
+
+with open("app.py", "w", encoding="utf-8") as f:
+    f.write(app_code)
+
+requirements = """streamlit
+matplotlib
+numpy
+"""
+
+with open("requirements.txt", "w", encoding="utf-8") as f:
+    f.write(requirements)
+
+print("Pliki app.py oraz requirements.txt zostaly wygenerowane pomyslnie!")
