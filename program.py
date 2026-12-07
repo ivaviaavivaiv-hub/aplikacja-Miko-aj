@@ -17,11 +17,11 @@ liczba_platkow = st.sidebar.slider("Liczba platkow sniegu:", min_value=10, max_v
 kolor_tla = st.sidebar.color_picker("Wybierz kolor tla:", "#0d1b2a")
 
 # OPCJE PREZENTU
-typ_prezentu = st.sidebar.selectbox("Wybierz prezent dla Mikołaja:", ["Tablet", "Telefon", "Ksiazka"])
+typ_prezentu = st.sidebar.selectbox("Wybierz prezent dla Mikolaja:", ["Tablet", "Telefon", "Ksiazka"])
 kolor_prezentu = st.sidebar.color_picker("Wybierz kolor prezentu:", "#023e8a")
 kolor_skory = st.sidebar.color_picker("Wybierz kolor skory Mikolaja:", "#ffdbac")
 
-# 2. FUNKCJA RYSOWANIA PŁATKA ŚNIEGU
+# 2. FUNKCJA RYSOWANIA PLATKA SNIEGU
 def narysuj_platek(ax, x, y, rozmiar=0.02):
     liczba_ramion = 6
     for i in range(liczba_ramion):
@@ -35,7 +35,7 @@ fig, ax = plt.subplots(figsize=(8, 8))
 fig.patch.set_facecolor(kolor_tla)
 ax.set_facecolor(kolor_tla)
 
-# Generowanie płatków śniegu
+# Generowanie platkow sniegu
 np.random.seed(42)
 for _ in range(liczba_platkow):
     x_pos = np.random.rand()
@@ -43,7 +43,7 @@ for _ in range(liczba_platkow):
     if y_pos > 0.15:
         narysuj_platek(ax, x_pos, y_pos, rozmiar=0.01 + np.random.rand() * 0.015)
 
-# RYSOWANIE WYBRANEGO PREZENTU W MIEJSCU WORKA / W RĘCE
+# RYSOWANIE WYBRANEGO PREZENTU W MIEJSCU WORKA / W RECE
 if typ_prezentu == "Tablet":
     # Obudowa tabletu
     prezent = patches.Rectangle((0.65, 0.15), 0.16, 0.22, angle=15, color=kolor_prezentu, zorder=2)
@@ -55,28 +55,28 @@ if typ_prezentu == "Tablet":
     przycisk = patches.Circle((0.73, 0.175), 0.01, color='black', zorder=4)
     ax.add_patch(przycisk)
 elif typ_prezentu == "Telefon":
-    # Obudowa telefonu (mniejsza i bardziej podłużna)
+    # Obudowa telefonu (mniejsza i bardziej podluzna)
     prezent = patches.Rectangle((0.68, 0.18), 0.10, 0.18, angle=10, color=kolor_prezentu, zorder=2)
     ax.add_patch(prezent)
     # Ekran telefonu
     ekran = patches.Rectangle((0.69, 0.19), 0.08, 0.15, angle=10, color='#e0f2fe', zorder=3)
     ax.add_patch(ekran)
-    # Głośnik u góry
+    # Glosnik u gory
     glosnik = patches.Rectangle((0.72, 0.33), 0.02, 0.005, angle=10, color='black', zorder=4)
     ax.add_patch(glosnik)
 else:  # Ksiazka
-    # Grzbiet książki
+    # Grzbiet ksiazki
     prezent = patches.Rectangle((0.65, 0.15), 0.15, 0.22, angle=5, color=kolor_prezentu, zorder=2)
     ax.add_patch(prezent)
     # Strony z boku
     strony = patches.Rectangle((0.67, 0.16), 0.12, 0.20, angle=5, color='#fffdf0', zorder=3)
     ax.add_patch(strony)
-    # Paski udające tekst
+    # Paski udajace tekst
     ax.plot([0.69, 0.77], [0.30, 0.31], color='#4a4a4a', linewidth=2, zorder=4)
     ax.plot([0.69, 0.75], [0.26, 0.27], color='#4a4a4a', linewidth=2, zorder=4)
     ax.plot([0.69, 0.76], [0.22, 0.23], color='#4a4a4a', linewidth=2, zorder=4)
 
-# Pozycjonowanie Mikołaja
+# Pozycjonowanie Mikolaja
 mikolaj_x = 0.5
 mikolaj_y = 0.3
 
@@ -91,17 +91,17 @@ noga_prawa = patches.Rectangle((0.55, 0.08), 0.06, 0.12, color='#d90429', zorder
 ax.add_patch(but_prawy)
 ax.add_patch(noga_prawa)
 
-# Czerwony strój (Korpus)
+# Czerwony stroj (Korpus)
 korpus = patches.Polygon([[0.30, 0.18], [0.70, 0.18], [0.60, 0.48], [0.40, 0.48]], color='#d90429', zorder=2)
 ax.add_patch(korpus)
 
-# Pas Mikołaja
+# Pas Mikolaja
 pas = patches.Rectangle((0.34, 0.26), 0.32, 0.05, color='black', zorder=3)
 ax.add_patch(pas)
 klamra = patches.Rectangle((0.46, 0.24), 0.08, 0.09, edgecolor='#ffd700', facecolor='none', linewidth=4, zorder=4)
 ax.add_patch(klamra)
 
-# Ręce
+# Rece
 reka_lewa = patches.Polygon([[0.35, 0.38], [0.25, 0.28], [0.29, 0.25], [0.38, 0.34]], color='#d90429', zorder=3)
 rekawica_lewa = patches.Circle((0.26, 0.26), 0.03, color='#2a9d8f', zorder=4)
 ax.add_patch(reka_lewa)
@@ -112,7 +112,7 @@ rekawica_prawa = patches.Circle((0.74, 0.47), 0.03, color='#2a9d8f', zorder=4)
 ax.add_patch(reka_prawa)
 ax.add_patch(rekawica_prawa)
 
-# Broda i włosy
+# Broda i wlosy
 wlosy_lewe = patches.Circle((mikolaj_x - 0.08, mikolaj_y + 0.21), 0.04, color='#f8f9fa', zorder=3)
 wlosy_prawe = patches.Circle((mikolaj_x + 0.08, mikolaj_y + 0.21), 0.04, color='#f8f9fa', zorder=3)
 ax.add_patch(wlosy_lewe)
@@ -121,7 +121,7 @@ ax.add_patch(wlosy_prawe)
 broda = patches.Wedge((mikolaj_x, mikolaj_y + 0.21), 0.14, 180, 360, color='#f8f9fa', zorder=3)
 ax.add_patch(broda)
 
-# Twarz (z dynamicznym kolorem skóry)
+# Twarz (z dynamicznym kolorem skory)
 twarz = patches.Circle((mikolaj_x, mikolaj_y + 0.21), 0.09, color=kolor_skory, zorder=4)
 ax.add_patch(twarz)
 
@@ -139,7 +139,7 @@ policzek_prawy = patches.Circle((mikolaj_x + 0.05, mikolaj_y + 0.19), 0.012, col
 ax.add_patch(policzek_lewy)
 ax.add_patch(policzek_prawy)
 
-# Wąsy
+# Wasy
 was_lewy = patches.Wedge((mikolaj_x - 0.02, mikolaj_y + 0.17), 0.035, 160, 340, color='white', zorder=5)
 was_prawy = patches.Wedge((mikolaj_x + 0.02, mikolaj_y + 0.17), 0.035, 200, 380, color='white', zorder=5)
 ax.add_patch(was_lewy)
@@ -155,15 +155,15 @@ ax.add_patch(futerko)
 pompon = patches.Circle((0.5, mikolaj_y + 0.46), 0.025, color='#f8f9fa', zorder=6)
 ax.add_patch(pompon)
 
-# Wyłączenie osi
+# Wylaczenie osi
 ax.set_xlim(0, 1)
 ax.set_ylim(0, 1)
 ax.axis('off')
 
-# Wyświetlanie rysunku w Streamlit
+# Wyswietlanie rysunku w Streamlit
 st.pyplot(fig)
 
-# 4. SPERSONALIZOWANE ŻYCZENIA
+# 4. SPERSONALIZOWANE ZYCZENIA
 html_template = \'\'\'
 <div style="text-align: center; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
     <h2>Wesolych Swiat, {imie}! {emoji_tree}</h2>
