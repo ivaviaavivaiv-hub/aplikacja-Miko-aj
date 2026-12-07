@@ -1,0 +1,155 @@
+app_code = """import streamlit as st
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+import numpy as np
+
+# Ustawienia strony Streamlit
+st.set_page_config(page_title="Świąteczna Aplikacja", page_icon="🎅")
+st.title("🎅 Interaktywny Święty Mikołaj!")
+
+# 1. PANELE KONTROLNE (WIDGETY)
+st.sidebar.header("Ustawienia świąteczne")
+imie = st.sidebar.text_input("Podaj swoje imię:", "Przyjacielu")
+liczba_platkow = st.sidebar.slider("Liczba płatków śniegu:", min_value=10, max_value=300, value=100)
+kolor_tla = st.sidebar.color_picker("Wybierz kolor tła:", "#0d1b2a")
+
+# NOWE WIDGETY: Zmiana koloru skóry oraz parametrów prezentu (worka)
+kolor_skory = st.sidebar.color_picker("Wybierz kolor skóry Mikołaja:", "#ffdbac")
+kolor_worka = st.sidebar.color_picker("Wybierz kolor worka z prezentami:", "#8b5a2b")
+rozmiar_worka = st.sidebar.slider("Rozmiar worka z prezentami:", min_value=0.05, max_value=0.25, value=0.15, step=0.01)
+
+# 2. FUNKCJA RYSOWANIA PŁATKA ŚNIEGU
+def narysuj_platek(ax, x, y, rozmiar=0.02):
+    liczba_ramion = 6
+    for i in range(liczba_ramion):
+        kat = i * (2 * np.pi / liczba_ramion)
+        dx = rozmiar * np.cos(kat)
+        dy = rozmiar * np.sin(kat)
+        ax.plot([x - dx, x + dx], [y - dy, y + dy], color='white', linewidth=1.5)
+
+# 3. TWORZENIE RYSUNKU
+fig, ax = plt.subplots(figsize=(8, 8))
+fig.patch.set_facecolor(kolor_tla)
+ax.set_facecolor(kolor_tla)
+
+# Generowanie płatków śniegu
+np.random.seed(42)
+for _ in range(liczba_platkow):
+    x_pos = np.random.rand()
+    y_pos = np.random.rand()
+    if y_pos > 0.15:
+        narysuj_platek(ax, x_pos, y_pos, rozmiar=0.01 + np.random.rand() * 0.015)
+
+# Worek z prezentami (z dynamicznym rozmiarem i kolorem)
+worek = patches.Circle((0.72, 0.22), rozmiar_worka, color=kolor_worka, zorder=2)
+ax.add_patch(worek)
+ax.plot([0.72 - rozmiar_worka, 0.72], [0.22 + rozmiar_worka * 0.67, 0.22 + rozmiar_worka * 0.67], color='#ffd700', linewidth=4, zorder=3)
+
+# Pozycjonowanie Mikołaja
+mikolaj_x = 0.5
+mikolaj_y = 0.3
+
+# Nogi
+but_lewy = patches.Rectangle((0.38, 0.02), 0.08, 0.06, color='black', zorder=2)
+noga_lewa = patches.Rectangle((0.39, 0.08), 0.06, 0.12, color='#d90429', zorder=2)
+ax.add_patch(but_lewy)
+ax.add_patch(noga_lewa)
+
+but_prawy = patches.Rectangle((0.54, 0.02), 0.08, 0.06, color='black', zorder=2)
+noga_prawa = patches.Rectangle((0.55, 0.08), 0.06, 0.12, color='#d90429', zorder=2)
+ax.add_patch(but_prawy)
+ax.add_patch(noga_prawa)
+
+# Czerwony strój (Korpus)
+korpus = patches.Polygon([[0.30, 0.18], [0.70, 0.18], [0.60, 0.48], [0.40, 0.48]], color='#d90429', zorder=2)
+ax.add_patch(korpus)
+
+# Pas Mikołaja
+pas = patches.Rectangle((0.34, 0.26), 0.32, 0.05, color='black', zorder=3)
+ax.add_patch(pas)
+klamra = patches.Rectangle((0.46, 0.24), 0.08, 0.09, edgecolor='#ffd700', facecolor='none', linewidth=4, zorder=4)
+ax.add_patch(klamra)
+
+# Ręce
+reka_lewa = patches.Polygon([[0.35, 0.38], [0.25, 0.28], [0.29, 0.25], [0.38, 0.34]], color='#d90429', zorder=3)
+rekawica_lewa = patches.Circle((0.26, 0.26), 0.03, color='#2a9d8f', zorder=4)
+ax.add_patch(reka_lewa)
+ax.add_patch(rekawica_lewa)
+
+reka_prawa = patches.Polygon([[0.65, 0.38], [0.75, 0.45], [0.72, 0.49], [0.62, 0.42]], color='#d90429', zorder=3)
+rekawica_prawa = patches.Circle((0.74, 0.47), 0.03, color='#2a9d8f', zorder=4)
+ax.add_patch(reka_prawa)
+ax.add_patch(rekawica_prawa)
+
+# Broda i włosy
+wlosy_lewe = patches.Circle((mikolaj_x - 0.08, mikolaj_y + 0.21), 0.04, color='#f8f9fa', zorder=3)
+wlosy_prawe = patches.Circle((mikolaj_x + 0.08, mikolaj_y + 0.21), 0.04, color='#f8f9fa', zorder=3)
+ax.add_patch(wlosy_lewe)
+ax.add_patch(wlosy_prawe)
+
+broda = patches.Wedge((mikolaj_x, mikolaj_y + 0.21), 0.14, 180, 360, color='#f8f9fa', zorder=3)
+ax.add_patch(broda)
+
+# Twarz (z dynamicznym kolorem skóry)
+twarz = patches.Circle((mikolaj_x, mikolaj_y + 0.21), 0.09, color=kolor_skory, zorder=4)
+ax.add_patch(twarz)
+
+# Oczy i nos
+oko_lewe = patches.Circle((mikolaj_x - 0.03, mikolaj_y + 0.23), 0.01, color='black', zorder=5)
+oko_prawe = patches.Circle((mikolaj_x + 0.03, mikolaj_y + 0.23), 0.01, color='black', zorder=5)
+nos = patches.Circle((mikolaj_x, mikolaj_y + 0.20), 0.015, color='#e05a47', zorder=5)
+ax.add_patch(oko_lewe)
+ax.add_patch(oko_prawe)
+ax.add_patch(nos)
+
+# Policzki
+policzek_lewy = patches.Circle((mikolaj_x - 0.05, mikolaj_y + 0.19), 0.012, color='#ffb3c1', alpha=0.6, zorder=5)
+policzek_prawy = patches.Circle((mikolaj_x + 0.05, mikolaj_y + 0.19), 0.012, color='#ffb3c1', alpha=0.6, zorder=5)
+ax.add_patch(policzek_lewy)
+ax.add_patch(policzek_prawy)
+
+# Wąsy
+was_lewy = patches.Wedge((mikolaj_x - 0.02, mikolaj_y + 0.17), 0.035, 160, 340, color='white', zorder=5)
+was_prawy = patches.Wedge((mikolaj_x + 0.02, mikolaj_y + 0.17), 0.035, 200, 380, color='white', zorder=5)
+ax.add_patch(was_lewy)
+ax.add_patch(was_prawy)
+
+# Czapka i futerko
+czapka = patches.Polygon([[0.41, mikolaj_y + 0.27], [0.59, mikolaj_y + 0.27], [0.5, mikolaj_y + 0.45]], color='#d90429', zorder=5)
+ax.add_patch(czapka)
+
+futerko = patches.Rectangle((0.40, mikolaj_y + 0.26), 0.20, 0.03, color='#f8f9fa', zorder=6)
+ax.add_patch(futerko)
+
+pompon = patches.Circle((0.5, mikolaj_y + 0.46), 0.025, color='#f8f9fa', zorder=6)
+ax.add_patch(pompon)
+
+# Wyłączenie osi
+ax.set_xlim(0, 1)
+ax.set_ylim(0, 1)
+ax.axis('off')
+
+# Wyświetlanie rysunku w Streamlit
+st.pyplot(fig)
+
+# 4. SPERSONALIZOWANE ŻYCZENIA
+st.markdown(f"""
+<div style='text-align: center; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;'>
+    <h2>Wesołych Świąt, {imie}! 🎄</h2>
+    <p style='font-size: 1.2em;'>Niech ten świąteczny czas przyniesie Ci mnóstwo radości, ciepła i wymarzonych prezentów z worka Świętego Mikołaja!</p>
+</div>
+""", unsafe_allow_html=True)
+"""
+
+with open("app.py", "w", encoding="utf-8") as f:
+    f.write(app_code)
+
+requirements = """streamlit
+matplotlib
+numpy
+"""
+
+with open("requirements.txt", "w", encoding="utf-8") as f:
+    f.write(requirements)
+
+print("Pliki app.py oraz requirements.txt zostały wygenerowane pomyślnie!")
