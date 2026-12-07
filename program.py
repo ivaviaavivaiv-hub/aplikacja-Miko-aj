@@ -1,4 +1,4 @@
-app_code = """import streamlit as st
+import streamlit as st
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
@@ -135,25 +135,3 @@ ax.axis('off')
 # Wyświetlanie rysunku w Streamlit
 st.pyplot(fig)
 
-# 4. SPERSONALIZOWANE ŻYCZENIA
-html_template = \'\'\'
-<div style="text-align: center; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
-    <h2>Wesolych Swiat, {imie}! {emoji_tree}</h2>
-    <p style="font-size: 1.2em;">Niech ten swiateczny czas przyniesie Ci mnostwo radosci, ciepla i wymarzonych prezentow z worka Swietego Mikolaja!</p>
-</div>
-\'\'\'
-st.markdown(html_template.format(imie=imie, emoji_tree=emoji_tree), unsafe_allow_html=True)
-"""
-
-with open("app.py", "w", encoding="utf-8") as f:
-    f.write(app_code)
-
-requirements = """streamlit
-matplotlib
-numpy
-"""
-
-with open("requirements.txt", "w", encoding="utf-8") as f:
-    f.write(requirements)
-
-print("Pliki app.py oraz requirements.txt zostaly wygenerowane pomyslnie!")
