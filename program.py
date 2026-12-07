@@ -3,18 +3,21 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
 
+emoji_santa = "\\U0001f385"
+emoji_tree = "\\U0001f384"
+
 # Ustawienia strony Streamlit
-st.set_page_config(page_title="Świąteczna Aplikacja", page_icon="🎅")
-st.title("🎅 Interaktywny Święty Mikołaj!")
+st.set_page_config(page_title="Swiateczna Aplikacja", page_icon=emoji_santa)
+st.title(f"{emoji_santa} Interaktywny Swiety Mikolaj!")
 
 # 1. PANELE KONTROLNE (WIDGETY)
-st.sidebar.header("Ustawienia świąteczne")
-imie = st.sidebar.text_input("Podaj swoje imię:", "Przyjacielu")
-liczba_platkow = st.sidebar.slider("Liczba płatków śniegu:", min_value=10, max_value=300, value=100)
-kolor_tla = st.sidebar.color_picker("Wybierz kolor tła:", "#0d1b2a")
+st.sidebar.header("Ustawienia swiateczne")
+imie = st.sidebar.text_input("Podaj swoje imie:", "Przyjacielu")
+liczba_platkow = st.sidebar.slider("Liczba platkow sniegu:", min_value=10, max_value=300, value=100)
+kolor_tla = st.sidebar.color_picker("Wybierz kolor tla:", "#0d1b2a")
 
 # NOWE WIDGETY: Zmiana koloru skóry oraz parametrów prezentu (worka)
-kolor_skory = st.sidebar.color_picker("Wybierz kolor skóry Mikołaja:", "#ffdbac")
+kolor_skory = st.sidebar.color_picker("Wybierz kolor skory Mikolaja:", "#ffdbac")
 kolor_worka = st.sidebar.color_picker("Wybierz kolor worka z prezentami:", "#8b5a2b")
 rozmiar_worka = st.sidebar.slider("Rozmiar worka z prezentami:", min_value=0.05, max_value=0.25, value=0.15, step=0.01)
 
@@ -133,12 +136,13 @@ ax.axis('off')
 st.pyplot(fig)
 
 # 4. SPERSONALIZOWANE ŻYCZENIA
-st.markdown(f"""
-<div style='text-align: center; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;'>
-    <h2>Wesołych Świąt, {imie}! 🎄</h2>
-    <p style='font-size: 1.2em;'>Niech ten świąteczny czas przyniesie Ci mnóstwo radości, ciepła i wymarzonych prezentów z worka Świętego Mikołaja!</p>
+html_template = \'\'\'
+<div style="text-align: center; background-color: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 10px;">
+    <h2>Wesolych Swiat, {imie}! {emoji_tree}</h2>
+    <p style="font-size: 1.2em;">Niech ten swiateczny czas przyniesie Ci mnostwo radosci, ciepla i wymarzonych prezentow z worka Swietego Mikolaja!</p>
 </div>
-""", unsafe_allow_html=True)
+\'\'\'
+st.markdown(html_template.format(imie=imie, emoji_tree=emoji_tree), unsafe_allow_html=True)
 """
 
 with open("app.py", "w", encoding="utf-8") as f:
@@ -152,4 +156,4 @@ numpy
 with open("requirements.txt", "w", encoding="utf-8") as f:
     f.write(requirements)
 
-print("Pliki app.py oraz requirements.txt zostały wygenerowane pomyślnie!")
+print("Pliki app.py oraz requirements.txt zostaly wygenerowane pomyslnie!")
